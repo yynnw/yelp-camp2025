@@ -1,9 +1,9 @@
 {
   "name": "desktop",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "yelpCamp2025/app.js",
   "scripts": {
-      "start": "node yelpCamp2025/app.js",
+    "start": "node yelpCamp2025/app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
