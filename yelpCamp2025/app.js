@@ -46,7 +46,7 @@ const sessionConfig = {
   saveUninitialized: false, // don’t create empty sessions
   store: MongoStore.create({
     mongoUrl: variablesConfig.dbUrl,
-    crypto: { secret: variablesConfig.sessionSecret },
+    // crypto: { secret: variablesConfig.sessionSecret },
     touchAfter: 24 * 3600 // seconds; reduces writes to DB
   }),
   cookie: {
