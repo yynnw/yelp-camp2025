@@ -39,6 +39,7 @@ app.use(methodOverride('_method'));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(sanitizeV5({ replaceWith: '_' }));
 
+app.set('trust proxy', 1);
 const sessionConfig = {
   name: 'session', // cookie name
   secret: variablesConfig.sessionSecret, // should be long and secure
@@ -46,7 +47,7 @@ const sessionConfig = {
   saveUninitialized: false, // don’t create empty sessions
   store: MongoStore.create({
     mongoUrl: variablesConfig.dbUrl,
-    // crypto: { secret: variablesConfig.sessionSecret },
+    crypto: { secret: variablesConfig.sessionSecret },
     touchAfter: 24 * 3600 // seconds; reduces writes to DB
   }),
   cookie: {
